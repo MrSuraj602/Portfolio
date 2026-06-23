@@ -41,48 +41,49 @@ const timeline = [
 },
   {
     year: "2026",
-    title: "Hackathon Alert \u2014 full stack",
-    description: "Currently shipping a full-stack platform that aggregates and notifies developers about upcoming hackathons.",
+    title: "AI Fitness Recommendation System ",
+    description: "AI-powered fitness recommendation platform that analyzes workout activities and generates personalized training suggestions, improvements, and safety tips.",
     tag: "Shipping"
   }
 ];
 const projects = [
   {
-    title: "Hackathon Alert",
-    description: "A full-stack platform that aggregates upcoming hackathons and notifies developers based on their interests and skills.",
-    stack: ["Spring Boot", "React", "MongoDB", "Tailwind"],
-    github: "https://github.com/",
-    demo: "https://example.com",
-    videoId: "dQw4w9WgXcQ",
+    title: "AI Fitness Recommendation System ",
+    description: "AI-powered fitness recommendation platform that analyzes workout activities and generates personalized training suggestions, improvements, and safety tips.",
+    stack: ["Spring Boot", "JWT-based authentication", "React", "Groq API", "MySql", "Tailwind"],
+    github: "https://github.com/MrSuraj602/Gym-API-Using-Spring-Boot",
+    demo: "https://workout-guide-frontend-mrsuraj602s-projects.vercel.app/",
+    videoId: "Not Available",
     accent: "01"
   },
 {
   title: "AI Email Assistant",
   description: "Built an AI-powered email assistant that reads incoming emails and generates context-aware replies using the Gemini API. Integrated directly with Gmail via an 'AI Reply' button for instant responses, and also developed a responsive frontend where users can paste email content to generate replies efficiently.",
-  stack: ["Spring Boot", "React", "Gemini API", "Gmail API", "REST"],
-  github: "https://github.com/",
+  stack: ["Spring Boot", "React", "Gmail API", "REST"],
+  github: "https://github.com/MrSuraj602/AI-Email-Assistant",
   demo: "https://example.com",
-  videoId: "YOUR_VIDEO_ID",
+  videoId: "Not Available",
   accent: "02"
-},
-  {
-    title: "Amazon Clone",
-    description: "Front-end recreation of the Amazon shopping experience \u2014 focused on layout fidelity and responsive grids.",
-    stack: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/",
-    demo: "https://example.com",
-    videoId: "dQw4w9WgXcQ",
-    accent: "03"
-  },
-  {
-    title: "DSA Visualizer",
-    description: "Interactive visualizer for sorting and graph algorithms with step-through controls and Big-O notes.",
-    stack: ["Java", "React", "Canvas"],
-    github: "https://github.com/",
-    demo: "https://example.com",
-    videoId: "dQw4w9WgXcQ",
-    accent: "04"
-  }
+}
+// ,
+//   {
+//     title: "Amazon Clone",
+//     description: "Front-end recreation of the Amazon shopping experience \u2014 focused on layout fidelity and responsive grids.",
+//     stack: ["HTML", "CSS", "JavaScript"],
+//     github: "https://github.com/",
+//     demo: "https://example.com",
+//     videoId: "dQw4w9WgXcQ",
+//     accent: "03"
+//   },
+//   {
+//     title: "DSA Visualizer",
+//     description: "Interactive visualizer for sorting and graph algorithms with step-through controls and Big-O notes.",
+//     stack: ["Java", "React", "Canvas"],
+//     github: "https://github.com/",
+//     demo: "https://example.com",
+//     videoId: "dQw4w9WgXcQ",
+//     accent: "04"
+//   }
 ];
 const codingProfiles = [
   {
@@ -114,6 +115,7 @@ const skills = [
   { name: "Data Structures & Algorithms", level: 82, group: "Core" },
   { name: "Spring Boot", level: 70, group: "Backend" },
   { name: "MongoDB", level: 72, group: "Backend" },
+  // { name: "Spring Security", level: 72, group: "Backend" },
   { name: "MySQL", level: 78, group: "Backend" },
   { name: "React", level: 80, group: "Frontend" },
   { name: "JavaScript", level: 85, group: "Frontend" },
