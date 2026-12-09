@@ -48,13 +48,22 @@ const timeline = [
 ];
 const projects = [
   {
+  title: "E-Commerce Platform",
+  description: "Built a full-stack e-commerce platform with Spring Boot REST APIs for product filtering, sorting and pagination, cart management, order processing, reviews, ratings and admin operations",
+  stack: ["Spring Boot","Spring Security", "React", "Razorpay", "REST"],
+  github: "https://github.com/MrSuraj602/e-commerce-backend",
+  demo: "https://example.com",
+  videoId: "Not Available",
+  accent: "01"
+},
+  {
     title: "AI Fitness Recommendation System ",
     description: "AI-powered fitness recommendation platform that analyzes workout activities and generates personalized training suggestions, improvements, and safety tips.",
     stack: ["Spring Boot", "JWT-based authentication", "React", "Groq API", "MySql", "Tailwind"],
     github: "https://github.com/MrSuraj602/Gym-API-Using-Spring-Boot",
     demo: "https://workout-guide-frontend-mrsuraj602s-projects.vercel.app/",
     videoId: "Not Available",
-    accent: "01"
+    accent: "02"
   },
 {
   title: "AI Email Assistant",
@@ -63,7 +72,7 @@ const projects = [
   github: "https://github.com/MrSuraj602/AI-Email-Assistant",
   demo: "https://example.com",
   videoId: "Not Available",
-  accent: "02"
+  accent: "03"
 }
 // ,
 //   {
@@ -90,7 +99,7 @@ const codingProfiles = [
     platform: "LeetCode",
     username: "surajrathod",
     url: "https://leetcode.com/u/Suraj609/",
-    solved: "85+",
+    solved: "200+",
     accent: "01",
     highlights: ["Arrays", "Strings", "Sliding Window", "Two Pointers"]
   },
@@ -98,7 +107,7 @@ const codingProfiles = [
     platform: "GeeksforGeeks",
     username: "surajrathod",
     url: "https://www.geeksforgeeks.org/profile/surajo72ys?tab=activity",
-    solved: "35+",
+    solved: "100+",
     accent: "02",
     highlights: ["Linked List", "Recursion", "Trees", "Hashing"]
   }
@@ -115,7 +124,7 @@ const skills = [
   { name: "Data Structures & Algorithms", level: 82, group: "Core" },
   { name: "Spring Boot", level: 70, group: "Backend" },
   { name: "MongoDB", level: 72, group: "Backend" },
-  // { name: "Spring Security", level: 72, group: "Backend" },
+  { name: "Spring Security", level: 72, group: "Backend" },
   { name: "MySQL", level: 78, group: "Backend" },
   { name: "React", level: 80, group: "Frontend" },
   { name: "JavaScript", level: 85, group: "Frontend" },

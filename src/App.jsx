@@ -5,7 +5,6 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
-import { BackendWarmup } from "./components/portfolio/BackendWarmup";
 
 const queryClient = new QueryClient();
 const App = () => (
@@ -13,7 +12,6 @@ const App = () => (
     <TooltipProvider>
       <Toaster />
       <Sonner />
-      <BackendWarmup />
       <BrowserRouter>
         <Routes>
           <Route path="/" element={<Index />} />

@@ -1,52 +1,113 @@
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { Github, Linkedin, Mail, Send, ArrowUpRight } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Github, Linkedin, Mail, Send, ArrowUpRight, Loader2 } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 import { personal } from "@/data/portfolio";
 import { toast } from "@/hooks/use-toast";
+import emailjs from "@emailjs/browser";
+
 const Contact = () => {
   const [submitting, setSubmitting] = useState(false);
-  const apiBase = import.meta.env.VITE_API_BASE || "";
+  const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+  const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+  const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
+  const isDev = import.meta.env.DEV;
+
+  useEffect(() => {
+    if (PUBLIC_KEY) {
+      emailjs.init({
+        publicKey: PUBLIC_KEY,
+      });
+    } else if (isDev) {
+      console.warn(
+        "[Contact] VITE_EMAILJS_PUBLIC_KEY is not configured. EmailJS will not work."
+      );
+    }
+  }, [isDev]);
 
   const onSubmit = async (e) => {
     e.preventDefault();
-    const form = new FormData(e.target);
-    const payload = {
-      name: form.get("name"),
-      email: form.get("email"),
-      subject: form.get("subject"),
-      message: form.get("message"),
-    };
+    
+    // Check if configuration is present
+    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
+      toast({
+        title: "Configuration Error",
+        description: "EmailJS environment variables are not configured.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Check if placeholder values are still active
+    if (
+      SERVICE_ID.includes("your_emailjs") ||
+      TEMPLATE_ID.includes("your_emailjs") ||
+      PUBLIC_KEY.includes("your_emailjs")
+    ) {
+      toast({
+        title: "Configuration Error",
+        description: "Please replace the placeholder EmailJS credentials in your .env file with your actual keys.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    const formElement = e.target;
+    const form = new FormData(formElement);
+    
+    const name = form.get("name")?.toString().trim() || "";
+    const email = form.get("email")?.toString().trim() || "";
+    const subject = form.get("subject")?.toString().trim() || "";
+    const message = form.get("message")?.toString().trim() || "";
+
+    // Required fields validation
+    if (!name || !email || !message) {
+      toast({
+        title: "Validation Error",
+        description: "Please fill out all required fields.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Valid email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(email)) {
+      toast({
+        title: "Validation Error",
+        description: "Please provide a valid email address.",
+        variant: "destructive",
+      });
+      return;
+    }
 
     setSubmitting(true);
 
     try {
-      const response = await fetch(`${apiBase}/contact/email`, {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify(payload),
+      const templateParams = {
+        name,
+        email,
+        subject,
+        message,
+        from_name: name,
+        reply_to: email,
+        to_name: personal.name,
+      };
+
+      await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, {
+        publicKey: PUBLIC_KEY,
       });
 
-      if (!response.ok) {
-        const errorText = await response.text();
-        throw new Error(errorText || "Unable to send your message.");
-      }
-
-      const result = await response.text();
-      e.target.reset();
+      formElement.reset();
       toast({
-        title: "Message sent",
-        description: result || "Thanks for reaching out — I'll reply soon.",
+        title: "Success",
+        description: "Your message has been sent successfully.",
       });
     } catch (error) {
       toast({
-        title: "Message failed",
-        description:
-          error instanceof Error
-            ? error.message
-            : "Unable to send the message. Please try again later.",
+        title: "Error",
+        description: "Unable to send your message. Please try again.",
+        variant: "destructive",
       });
     } finally {
       setSubmitting(false);
@@ -165,11 +226,20 @@ const Contact = () => {
               disabled={submitting}
               className="group inline-flex items-center gap-2 bg-primary text-primary-foreground px-6 py-3.5 font-medium hover:bg-primary/90 transition-all disabled:opacity-60"
             >
-              {submitting ? "Sending\u2026" : "Send Message"}
-              <Send
-                size={16}
-                className="transition-transform group-hover:translate-x-0.5"
-              />
+              {submitting ? (
+                <>
+                  <Loader2 size={16} className="animate-spin" />
+                  Sending&hellip;
+                </>
+              ) : (
+                <>
+                  Send Message
+                  <Send
+                    size={16}
+                    className="transition-transform group-hover:translate-x-0.5"
+                  />
+                </>
+              )}
             </button>
           </motion.form>
         </div>
